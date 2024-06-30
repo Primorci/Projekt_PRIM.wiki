@@ -14,8 +14,8 @@ Nadaljevali smo z raziskovanjem algoritmov, ki bi bili najbolj primerni za prepo
 
 Na spodnjih dveh slikah so prikazani rezultati treniranja modela YOLO v5. Sliki prikazujeta različne metrike, kot so izguba okvirjev, izguba objektov, izguba klasifikacije, natančnost, priklic in povprečna natančnost (mAP).
 
-![rezultati treniranja - Nevarnosti](slike\resultsDanger.png)
-![rezultati treniranja - Tip](slike\resultsType.png)
+![rezultati treniranja - Nevarnosti](images\resultsDanger.png)
+![rezultati treniranja - Tip](images\resultsType.png)
 ### Opis Grafov
 
 - **Train/Box Loss, Train/Obj Loss, Train/Cls Loss:** Prikazujejo zmanjšanje izgub pri treniranju za okvirje, objekte in klasifikacijo skozi epohe.
