@@ -14,6 +14,17 @@ Nadaljevali smo z raziskovanjem algoritmov, ki bi bili najbolj primerni za prepo
 
 Na spodnjih dveh slikah so prikazani rezultati treniranja modela YOLO v5. Sliki prikazujeta različne metrike, kot so izguba okvirjev, izguba objektov, izguba klasifikacije, natančnost, priklic in povprečna natančnost (mAP).
 
+![rezultati treniranja - Nevarnosti](slike\resultsDanger.png)
+![rezultati treniranja - Tip](slike\resultsType.png)
+### Opis Grafov
+
+- **Train/Box Loss, Train/Obj Loss, Train/Cls Loss:** Prikazujejo zmanjšanje izgub pri treniranju za okvirje, objekte in klasifikacijo skozi epohe.
+- **Val/Box Loss, Val/Obj Loss, Val/Cls Loss:** Prikazujejo zmanjšanje izgub pri validaciji za okvirje, objekte in klasifikacijo skozi epohe.
+- **Metrics/Precision:** Natančnost modela se je s treniranjem znatno izboljšala.
+- **Metrics/Recall:** Priklic modela se je prav tako znatno izboljšal.
+- **Metrics/mAP 0.5, Metrics/mAP 0.5:0.95:** Povprečna natančnost modela pri različnih vrednostih IoU (Intersection over Union) je pokazala visoko zmogljivost modela.
+
+Na prvi sliki opazimo, da se vse metrike skozi treniranje izboljšujejo, kar kaže, da se model skozi epohe učinkovito in hitro uči ter je na koncu pripravljen za uporabo v realnih situacijah pri snemanju. Na drugi sliki pa vidimo, da se model skozi epohe ne uči tako učinkovito kot na prvi sliki. Ugotovili smo, da je razlog za to uporaba precej manjšega števila slik za učenje tipa cestišča ter dejstvo, da je bilo označevanje slik za ta tip veliko bolj zahtevno in zamudno delo v primerjavi z označevanjem slik za nevarnosti na cestišču. Kljub temu to ne pomeni, da model ne deluje pravilno.
 
 # Purpose and Objectives
 
