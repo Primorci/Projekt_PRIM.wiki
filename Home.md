@@ -15,7 +15,10 @@ Nadaljevali smo z raziskovanjem algoritmov, ki bi bili najbolj primerni za prepo
 Na spodnjih dveh slikah so prikazani rezultati treniranja modela YOLO v5. Sliki prikazujeta različne metrike, kot so izguba okvirjev, izguba objektov, izguba klasifikacije, natančnost, priklic in povprečna natančnost (mAP).
 
 ![rezultati treniranja - Nevarnosti](images/resultsDanger.png)
+*Slika 1: Rezultati treniranja - Nevarnosti*
 ![rezultati treniranja - Tip](images/resultsType.png)
+*Slika 2: Rezultati treniranja - Tip*
+
 ### Opis Grafov
 
 - **Train/Box Loss, Train/Obj Loss, Train/Cls Loss:** Prikazujejo zmanjšanje izgub pri treniranju za okvirje, objekte in klasifikacijo skozi epohe.
@@ -26,58 +29,38 @@ Na spodnjih dveh slikah so prikazani rezultati treniranja modela YOLO v5. Sliki 
 
 Na prvi sliki opazimo, da se vse metrike skozi treniranje izboljšujejo, kar kaže, da se model skozi epohe učinkovito in hitro uči ter je na koncu pripravljen za uporabo v realnih situacijah pri snemanju. Na drugi sliki pa vidimo, da se model skozi epohe ne uči tako učinkovito kot na prvi sliki. Ugotovili smo, da je razlog za to uporaba precej manjšega števila slik za učenje tipa cestišča ter dejstvo, da je bilo označevanje slik za ta tip veliko bolj zahtevno in zamudno delo v primerjavi z označevanjem slik za nevarnosti na cestišču. Kljub temu to ne pomeni, da model ne deluje pravilno.
 
-# Purpose and Objectives
+Za določitev kakovosti smo izvedli več meritev in testiranj pravilnih pragov za Y-os. Opravili smo teste z aktivnimi vožnjami po različnih vrstah in kakovosteh cestišč ter ugotovili, da bomo prag razdelili na tri dele. Najnižja kakovost, označena z rdečo barvo, se začne pri Y-os 2 in naprej. Oranžni prag ustreza povprečni kakovosti cestišč in se razteza od 0,25 do 2 Y-osi. Zeleni prag pa predstavlja najvišjo kakovost in je definiran z območjem od 0 do 0,25 v Y-osi. 
 
-The main goal of this project is to enhance road safety for various user groups by providing real-time detection of road hazards, identification of road types, and assessment of road quality. The objectives include:
+# Namen in cilji
 
-- **Hazard Detection:** Identifying potential road hazards such as obstacles, potholes, and road damage.
-- **Road Type Identification:** Differentiating between asphalt and gravel roads.
-- **Quality Assessment:** Assessing road quality using gyroscopic data to categorize it into three levels: bad, average, and good.
+Glavni cilj tega projekta je povečati varnost v cestnem prometu za različne skupine uporabnikov z zagotavljanjem sprotnega zaznavanja nevarnosti na cesti, prepoznavanja vrst cest in ocene kakovosti cest. Cilji vključujejo:
 
-## Key Features
+- **Zaznavanje nevarnosti:** Prepoznavanje morebitnih nevarnosti na cesti.
+- **Identifikacija vrste ceste:** Razlikovanje med asfaltnimi in makadamskimi cestami.
+- **Ocena kakovosti:** Ocenjevanje kakovosti ceste z uporabo giroskopskih podatkov za kategorizacijo v tri stopnje: slabo, povprečno in dobro.
 
-- **Real-Time Hazard Detection:** Utilizing YOLO v5 models to detect and highlight road hazards in video feeds.
-- **Road Type Classification:** Identifying whether the road is asphalt or gravel using image processing techniques.
-- **Road Quality Assessment:** Using gyroscopic data to evaluate and categorize road quality.
+## Ključne funkcije
+
+- **Zaznavanje nevarnosti v realnem času:** Uporaba modelov YOLO v5 za zaznavanje in poudarjanje nevarnosti na cesti v video virih.
+- **Razvrstitev po vrsti ceste:** Ugotavljanje, ali je cesta asfaltna ali makadamska, z uporabo tehnik obdelave slik.
+- **Ocena kakovosti cest:** Uporaba giroskopskih podatkov za oceno in kategorizacijo kakovosti cest.
 
 ## Target User Groups
 
-The project is designed to benefit the following user groups:
+Projekt je zasnovan tako, da koristi vsem udeležencem v prometu, vključno z, vendar ne omejeno na:
 
-- **Truck Drivers:** To avoid road hazards and ensure safe transportation.
-- **Motorcyclists:** To navigate safely by identifying road types.
-- **Road Maintenance Workers:** To quickly identify and repair damaged roads.
-- **Parents:** To ensure the safety of children by detecting road hazards.
-- **Delivery Drivers:** To optimize routes and avoid poor road conditions.
-- **Rescuers:** To navigate safely and quickly to emergency sites.
+- **Vozniki tovornjakov:** Da bi se izognili nevarnostim na cesti in zagotovili varen prevoz.
+- **Motoristi:** Za varno navigacijo z prepoznavanjem vrst cest.
+- **Vzdrževalci cest:** za hitro prepoznavanje in popravilo poškodovanih cest.
+- **Starši:** Zagotoviti varnost otrok z zaznavanjem nevarnosti na cesti.
+- **Dostavljavci:** Za optimizacijo poti in izogibanje slabim razmeram na cestah.
+- **Reševalci:** Za varno in hitro navigacijo do nujnih mest.
 
-## Project Status
+## Kako začeti
 
-The project is currently in the development phase. The following milestones have been achieved:
+Če želite začeti uporabljati sistem za zaznavanje nevarnosti na cesti in kakovosti, si oglejte naslednje razdelke:
 
-- Completed the initial setup and installation.
-- Implemented basic hazard detection.
-- Developed the road type classification module.
-- Started the integration of gyroscopic data for road quality assessment.
-
-Future plans include:
-- Enhancing the accuracy of hazard detection.
-- Improving the user interface.
-- Conducting extensive testing and validation.
-
-## Getting Started
-
-To get started with the Road Hazard and Quality Detection System, please refer to the following sections:
-
-- [Project Specifications](Project-Specifications)
-- [Installation and Login Instructions](Installation-and-Login-Instructions)
-- [Key Use Cases](Key-Use-Cases)
-- [Implemented Features Documentation](Implemented-Features-Documentation)
-
-## Contributing
-
-We welcome contributions from the community! If you are interested in contributing to this project, please refer to our [Contributing Guidelines](Contributing-Guidelines) for more information.
-
-## License
-
-This project is licensed under the MIT License. For more details, please see the [LICENSE](LICENSE) file.
+- [Specifikacije projekta](Specifikacije-projekta)
+- [Navodila za namestitev in prijavo](Navodila-za-namestitev-in-prijavo)
+- [Ključni primeri uporabe](Key-Use-Cases)
+- [Dokumentacija o implementiranih funkcijah](Dokumentacija-o-implementiranih-funkcijah)
