@@ -1,8 +1,21 @@
-# Road Hazard and Quality Detection System
+# Overview
 
-Welcome to the Road Hazard and Quality Detection System project! This project aims to improve road safety by detecting road hazards, identifying road types, and assessing road quality using video and gyroscopic data.
+Dobrodošli v projektu Sistem za zaznavanje nevarnosti in kakovosti na cesti! Namen tega projekta je izboljšati varnost v cestnem prometu z odkrivanjem nevarnosti na cesti, prepoznavanjem vrst cest in ocenjevanjem kakovosti cest z uporabo video in giroskopskih podatkov.
 
-## Purpose and Objectives
+V sklopu projekta "Umetna inteligenca v avtonomni vožnji" smo se člani skupine odločili razviti aplikacijo, ki bo preverjala nevarnosti na cestišču, vrsto cestišča (asfalt ali makadam) in kakovost cestišča. Ker skupino sestavljamo trije člani, je vsak prevzel eno od omenjenih preverjanj.
+
+Projekt smo začeli z izvedbo potrebnih snemanj, ki smo jih nato uporabili pri razvoju aplikacije. Za potrebe projekta smo posneli aktivno vožnjo z avtomobilom, pri čemer smo telefonsko kamero namestili v smeri vožnje. Poleg tega smo zabeležili tudi tresljaje med vožnjo, saj je ocena kakovosti cestišča temeljila na teh podatkih. Tresljaje smo beležili s pomočjo telefonskega žiroskopa in na podlagi teh posnetkov določili ustrezne pragove za oceno kakovosti cestišča v intervalih.
+
+Kakovost cestišča delimo v tri razrede: slabo (rdeče), srednje (oranžno) in dobro (zeleno). Pragove smo določili glede na število vrhov v 2D signalu Y-osi žiroskopa, pri čemer smo upoštevali večjo količino posnetkov.
+
+Pri preverjanju nevarnosti in vrste cestišča smo morali v vseh teh posnetkih označiti predmete, ki jih želimo, da jih program preverja. To smo sprva storili s programom LabelStudio, ki ga je kasneje nadomestil program Roboflow, saj smo ga lažje uporabili v algoritmu YOLO.
+
+Nadaljevali smo z raziskovanjem algoritmov, ki bi bili najbolj primerni za prepoznavanje objektov na slikah. Zaključili smo, da uporabimo YOLO v5, in po uspešnem testiranju smo bili z njegovim delovanjem dovolj zadovoljni, da smo ga uporabili v aplikaciji. Algoritem je bilo najprej treba natrenirati, kar je vzelo precej časa. Za približno 800 slik je računalnik porabil približno 11 ur. Želeli smo uporabiti čim več slik, saj to omogoča bolj zanesljivo in natančno uporabo.
+
+Na spodnjih dveh slikah so prikazani rezultati treniranja modela YOLO v5. Sliki prikazujeta različne metrike, kot so izguba okvirjev, izguba objektov, izguba klasifikacije, natančnost, priklic in povprečna natančnost (mAP).
+
+
+# Purpose and Objectives
 
 The main goal of this project is to enhance road safety for various user groups by providing real-time detection of road hazards, identification of road types, and assessment of road quality. The objectives include:
 
