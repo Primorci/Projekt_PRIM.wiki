@@ -22,8 +22,8 @@ Pri predmetu **Umetna inteligenca** smo morali implementirati detekcijo in prepo
 Za detekcijo objektov na cestišču in prepoznavanje tipa cestišča smo uporabili algoritem `YOLOv5`, ki smo si ga nalozili s pomocjo njihovega [repositorja](https://github.com/ultralytics/yolov5). Ker smo se s tem algoritmom šele spoznavali, smo razvili "demo" različico aplikacije, ki je že vključevala predhodno treniran `YOLOv5` algoritem. Preko te aplikacije smo obdelali video posnetke, ki smo jih pridobili pri predmetu Signali in slike, algoritem pa je označil objekte, ki jih je že poznal.
 
 <div style="display: flex; justify-content: space-between;">
-  <img src="images/demoYolo1.jpg" alt="Demo Applikacija - YOLO 1" style="width: 48%;"/>
-  <img src="images/demoYolo2.jpg" alt="Demo Applikacija - YOLO 2" style="width: 48%;"/>
+  <img src="images/demoYolo1.jpg" alt="Demo Applikacija - YOLO 1" style="width: 40%;"/>
+  <img src="images/demoYolo2.jpg" alt="Demo Applikacija - YOLO 2" style="width: 40%;"/>
 </div>
 
 *Slika 1: Demo Applikacija - YOLO*
@@ -53,8 +53,8 @@ Po tvorbi tetraedra smo morali ustvariti podatkovno strukturo, ki bi hranila tri
 Na koncu smo morali ustvariti konveksno lupino. Na začetku smo si pomagali z obstoječim tetraedrom. Njegovim trikotnikom smo izračunali normale in jih postavili na sklad. Iz sklada smo jemali trikotnike, dokler sklad ni bil prazen. Poiskali smo točko, ki daje največji skalarni produkt z normalo trikotnika. Če nobena točka ni dala pozitivnega skalarnega produkta, smo zaključili iteracijo za ta trikotnik. Če je točka dala pozitiven skalarni produkt, smo identificirali trikotnike, katerih normale so dajale pozitiven skalarni produkt s to točko. Nato smo ustvarili nove trikotnike iz robov, ki so se pojavili samo enkrat, in nove točke. Nove trikotnike smo dodali na sklad. Ta postopek smo ponavljali, dokler sklad ni bil prazen.
 
 <div style="display: flex; justify-content: space-between;">
-  <img src="images/3dHull1.png" alt="Primer QuickHull 3D 1" style="width: 48%;"/>
-  <img src="images/3dHull2.png" alt="Primer QuickHull 3D 2" style="width: 48%;"/>
+  <img src="images/3dHull1.png" alt="Primer QuickHull 3D 1" style="width: 40%;"/>
+  <img src="images/3dHull2.png" alt="Primer QuickHull 3D 2" style="width: 40%;"/>
 </div>
 
 *Slika 3: Primer QuickHull 3D*
@@ -128,7 +128,5 @@ Posodobili smo tudi videz aplikacije, kjer smo vključili meni z zavihkoma `File
 
 Naleteli pa smo tudi na težavo sinhronizacije hitrosti videoposnetka in grafa giroskopskih podatkov. Uspešno smo ju približno sinhronizirali, vendar je graf vedno nekoliko hitrejši od videoposnetka. Videoposnetek je prikazan s frekvenco enega posnetka na sekundo, medtem ko se graf premika enkrat na sekundo. Kljub temu je sekunda v videoposnetku nekoliko počasnejša kot pri grafu, kar nam ni uspelo popraviti.
 
-<video width=auto height=auto controls>
-  <source src="video/Zdruzeni.mp4" type="video/mp4">
-Your browser does not support the video tag.
-</video>
+[Watch Video](video/Zdruzeni.mp4)
+
