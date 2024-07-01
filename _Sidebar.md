@@ -9,3 +9,4 @@
   * [Predpogoji](Navodila-za-namestitev#Predpogoji)
   * [Koraki namestitve](Navodila-za-namestitev#Koraki-namestitve)
 * [Ključni primeri uporabe](Ključni-primeri-uporabe)
+* [Dokumentacija izvedenih lastosti](Dokumentacija-izvedenih-lastosti)
