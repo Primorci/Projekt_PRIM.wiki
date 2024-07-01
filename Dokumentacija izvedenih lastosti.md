@@ -53,8 +53,8 @@ Po tvorbi tetraedra smo morali ustvariti podatkovno strukturo, ki bi hranila tri
 Na koncu smo morali ustvariti konveksno lupino. Na začetku smo si pomagali z obstoječim tetraedrom. Njegovim trikotnikom smo izračunali normale in jih postavili na sklad. Iz sklada smo jemali trikotnike, dokler sklad ni bil prazen. Poiskali smo točko, ki daje največji skalarni produkt z normalo trikotnika. Če nobena točka ni dala pozitivnega skalarnega produkta, smo zaključili iteracijo za ta trikotnik. Če je točka dala pozitiven skalarni produkt, smo identificirali trikotnike, katerih normale so dajale pozitiven skalarni produkt s to točko. Nato smo ustvarili nove trikotnike iz robov, ki so se pojavili samo enkrat, in nove točke. Nove trikotnike smo dodali na sklad. Ta postopek smo ponavljali, dokler sklad ni bil prazen.
 
 <div style="display: flex; justify-content: space-between;">
-  <img src="images/3dHull1.png" alt="Primer QuickHull 3D 1" style="width: 40%;"/>
-  <img src="images/3dHull2.png" alt="Primer QuickHull 3D 2" style="width: 40%;"/>
+  <img src="images/3dHull1.png" alt="Primer QuickHull 3D 1" style="width: 45%;"/>
+  <img src="images/3dHull2.png" alt="Primer QuickHull 3D 2" style="width: 45%;"/>
 </div>
 
 *Slika 3: Primer QuickHull 3D*
@@ -128,5 +128,106 @@ Posodobili smo tudi videz aplikacije, kjer smo vključili meni z zavihkoma `File
 
 Naleteli pa smo tudi na težavo sinhronizacije hitrosti videoposnetka in grafa giroskopskih podatkov. Uspešno smo ju približno sinhronizirali, vendar je graf vedno nekoliko hitrejši od videoposnetka. Videoposnetek je prikazan s frekvenco enega posnetka na sekundo, medtem ko se graf premika enkrat na sekundo. Kljub temu je sekunda v videoposnetku nekoliko počasnejša kot pri grafu, kar nam ni uspelo popraviti.
 
-[Watch Video](video/Zdruzeni.mp4)
+V **Jiri** lahko najdemo Epic s projektnim delom na [PRIM-76](https://primorci.atlassian.net/browse/PRIM-76) s naslovom:
+> UI: 2. projektna naloga
 
+V Epicu so ustvarjeni taski, ki smo jih morali koncati.
+
+## SPO: 2. prjektno delo - Nadgrandja MQTT
+Pri predmetu **Sistemska programska oprema** smo se pri projektu osredotočili na strežniško plat. Postavili smo lasten strežnik, pri čemer smo uporabili `vmWare ESXi` za ustvarjanje virtualnega stroja z operacijskim sistemom Ubuntu, na katerem smo zagnali strežnik `MQTT`. Poleg tega smo vzpostavili povezavo preko `VPN` s pomočjo `OpenVPN` ter preverili delovanje `VPN`-a in `MQTT`-ja tako, da smo se s drugega računalnika povezali na strežnik `MQTT`.To smo uspešno izvedli v okviru prvega projektnega dela.
+
+V **Jiri** lahko najdemo Epic s projektnim delom na [PRIM-45](https://primorci.atlassian.net/browse/PRIM-45) s naslovom:
+> SPO: 1. projektno delo - MQTT broker
+
+V Epicu so ustvarjeni taski, ki smo jih morali koncati.
+
+Zdaj pa smo imeli nalogo da to nadgradimo s uporabo `Grafana`, `Prometheus`-a in `Mosquitto MQTT Exporter`
+
+Najprej smo morali spostaviti povezavo med `Grafana`-o, `Prometheus`-u in `MQTT`-om. To smo storili tako da smo najprej vklopili in zagnali `Docker` potem odprli port *5555*. Nato smo morali odpreti `Prometheus`(http://localhost:9090). Ko smo videli da sta `MQTT` in `producer` vspostavljena smo morali nadaljevat na `Grafana`(http://localhost:3000) stani. Tam smo potem `Grafana`-o povezali s `Prometheus`-om in ko smo naredili to smo lahko sestavili svoj dashboard. 
+
+
+Nato smo nadgradili sistem z dodatkom `Grafana`, `Prometheus`-a in `Mosquitto MQTT Exporter`.
+
+Najprej smo vzpostavili povezavo med `Grafana`, `Prometheus`-om in `MQTT`. Začeli smo z zagonom `Docker` kontejnerjev in odprtjem vrata *5555*. Nato smo zagnali `Prometheus` na naslovu http://localhost:9090. Ko smo preverili, da sta `MQTT` in `producer` pravilno delovala, smo nadaljevali na strani `Grafana` na http://localhost:3000. Tam smo povezali `Grafana` s `Prometheus`-om ter sestavili svojo nadzorno ploščo.
+
+V **Jiri** lahko najdemo Epic s projektnim delom na [PRIM-78](https://primorci.atlassian.net/browse/PRIM-78) s naslovom:
+> SPO: 2. projektno delo - Nadgradnja MQTT
+
+V Epicu so ustvarjeni taski, ki smo jih morali koncati.
+
+Ko smo imeli vse postavljeno, smo integrirali povezavo in pošiljanje podatkov preko `MQTT` z našo aplikacijo. Najprej smo se morali povezati na `MQTT`:
+
+```python
+producer = mqtt.Client(client_id="producer_1", callback_api_version=mqtt.CallbackAPIVersion.VERSION2)
+
+try:
+    # Connect to MQTT broker
+    producer.connect(broker, port, 60)
+    producer.loop_start()  
+except Exception as e:
+    print(f"Error connecting to MQTT: {e}")
+```
+
+Nato smo morali določiti, kaj bomo pošiljali na `Prometheus`-a ter zagnati strežnik na vratih *5555*:
+```python
+# Prometheus metrics
+FRAME_PROCESSING_RATE = Counter('frame_processing_rate', 'Number of frames processed per second')
+DETECTION_COUNT = Counter('detection_count', 'Number of objects detected')
+DETECTION_LATENCY = Summary('detection_latency_seconds', 'Time taken to process each frame')
+AVERAGE_CONFIDENCE = Summary('average_confidence', 'Average confidence score of detections')
+
+MEMORY_USAGE = Gauge('memory_usage_percent', 'Memory usage of the YOLO algorithm')
+CPU_USAGE = Gauge('cpu_usage_percent', 'CPU usage of the YOLO algorithm')
+ERROR_COUNT = Counter('error_count', 'Number of frames that failed to process')
+
+PROCESSING_TIME = Summary('processing_time_seconds', 'Time spent processing a frame')
+SEGMENT_COLOR = Gauge('segment_color', 'Color of the segment', ['color'])
+SEGMENT_DATA_MIN = Gauge('segment_data_min', 'Minimum value of the segment data')
+SEGMENT_DATA_MAX = Gauge('segment_data_max', 'Maximum value of the segment data')
+
+# Start Prometheus metrics server
+start_http_server(5555)
+```
+Zdaj pa je samo se treba zbirati podatke v aplikaciji:
+
+### Counters (Števci)
+Števci se uporabljajo za štetje pojavov dogodkov. V nači kodi imamo definiranih več števcev, kot so FRAME_PROCESSING_RATE, DETECTION_COUNT in ERROR_COUNT. Takole deluje zbiranje podatkov za števce:
+
+#### FRAME_PROCESSING_RATE:
+Ta števec spremlja število obdelanih sličic na sekundo.
+Zbiranje podatkov: Znotraj funkcije `detect_objects()` se `FRAME_PROCESSING_RATE.inc()` pokliče vsakič, ko je okvir obdelan. To poveča števec za eno za vsak obdelan okvir.
+
+#### DETECTION_COUNT:
+Ta števec spremlja število odkritih predmetov.
+Zbiranje podatkov: v `detect_objects()` se `DETECTION_COUNT.inc(len(results_danger.pred[0]))` in `DETECTION_COUNT.inc(len(results_road.pred[0]))` uporablja za povečanje števila predmetov, zaznanih v vsak okvir, obdelan z modeli `YOLOv5`.
+
+#### ERROR_COUNT:
+Ta števec šteje število okvirjev, ki jih obdelava ni uspela.
+Zbiranje podatkov: Če pride do izjeme med obdelavo okvirja (razen Izjema kot blok e: v `detect_objects()`), se kliče `ERROR_COUNT.inc()`, da se poveča število napak.
+
+### Summaries (Povzetki)
+Povzetki merijo porazdelitev opazovanih vrednosti skozi čas. V naši kodi imamo DETECTION_LATENCY in AVERAGE_CONFIDENCE kot povzetke:
+
+#### DETECTION_LATENCY:
+Ta povzetek spremlja čas, potreben za obdelavo posameznega okvirja.
+Zbiranje podatkov: Znotraj `detect_objects()`, `DETECTION_LATENCY.observe(time.time() - start_time)` beleži pretečeni čas za obdelavo posameznega okvirja. To opazovanje pomaga razumeti variabilnost v časih obdelave.
+
+#### AVERAGE_CONFIDENCE:
+Ta povzetek spremlja povprečno oceno zaupanja zaznav.
+Zbiranje podatkov: Znotraj `detect_objects()` se za vsak zaznan predmet uporablja `AVERAGE_CONFIDENCE.observe(detection[-2])` za opazovanje in zbiranje rezultatov zaupanja. To omogoča spremljanje stopnje zaupanja med zaznavami skozi čas.
+
+### Gauges (Merilniki)
+Merilniki merijo zadnjo opazovano vrednost. V kodi imamo definiranih več merilnikov:
+
+#### MEMORY_USAGE in CPU_USAGE:
+Ti merilniki spremljajo porabo pomnilnika in procesorja algoritma `YOLOv5`.
+Zbiranje podatkov: V funkciji `update_system_metrics()`, ki se izvaja v ločeni niti, se `MEMORY_USAGE.set(mem_percent)` in `CPU_USAGE.set(cpu_percent)` uporabljata za posodobitev teh merilnikov s trenutnim odstotkom porabe pomnilnika in procesorja.
+
+#### SEGMENT_COLOR, SEGMENT_DATA_MIN, SEGMENT_DATA_MAX:
+Ti merilniki se uporabljajo za spremljanje meritev, povezanih s segmenti, iz obdelave podatkov CSV.
+Zbiranje podatkov: V funkciji `update()`, ki posodobi graf s podatki segmenta, meritve, kot so `SEGMENT_COLOR.labels(color=color).set(1)`, `SEGMENT_DATA_MIN.set(np.min(segment_data))` in `SEGMENT_DATA_MAX.set (np.max(segment_data))` se posodabljajo na podlagi obdelanih podatkov segmenta, kar zagotavlja vpogled v značilnosti segmenta v realnem času.
+
+V **Jiri** lahko najdemo Epic s projektnim delom na [PRIM-83](https://primorci.atlassian.net/browse/PRIM-83) s naslovom:
+> Povezava MQTT okolja z projektom
+
+V Epicu so ustvarjeni taski, ki smo jih morali koncati. V tasku [PRIM-84](https://primorci.atlassian.net/browse/PRIM-84) pa imamo podtaske, ki smo jih mogli koncat za integracijo kode.
