@@ -77,7 +77,7 @@ Aplikacija prav tako pošilja podatke posredniku `MQTT` in `Prometheusu`, kar iz
 - **Hitrost obdelave okvirja**: Ta metrika je ključnega pomena za ocenjevanje učinkovitosti obdelave okvirjev v aplikaciji. Pomaga nam spremljati, kako hitro se obdelajo okvirji, kar je bistveno za aplikacije v realnem času, kjer pravočasna obdelava neposredno vpliva na zmogljivost in odzivnost.
 
 - **Število zaznavanja**: Ta podatkovna točka označuje število zaznav, ki jih je opravila aplikacija v določenem časovnem okviru. Omogoča vpogled v pogostost in obseg zaznav, kar je dragoceno za razumevanje delovne obremenitve in trendov delovanja sistema za zaznavanje.
-
+exampleQuality
 - **povprečno zaupanje**: Ta metrika meri povprečno stopnjo zaupanja zaznav, ki jih izvede aplikacija. Pomaga oceniti zanesljivost in natančnost zaznav skozi čas, kar nam omogoča, da prilagodimo pragove ali algoritme, če je potrebno, da ohranimo visoko natančnost zaznave.
 
 - **zakasnitev zaznavanja**: Zakasnitev zaznavanja se nanaša na čas, ki je potreben, da aplikacija zazna in obdela dogodek od trenutka, ko se zgodi. Spremljanje zakasnitve zaznavanja je ključnega pomena za zagotavljanje pravočasnih odzivov in zmanjšanje zamud pri kritičnih aplikacijah.
