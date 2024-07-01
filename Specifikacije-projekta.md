@@ -12,6 +12,17 @@ Pri preverjanju nevarnosti in vrste cestišča smo morali v vseh teh posnetkih o
 
 Nadaljevali smo z raziskovanjem algoritmov, ki bi bili najbolj primerni za prepoznavanje objektov na slikah. Zaključili smo, da uporabimo `YOLOv5`, in po uspešnem testiranju smo bili z njegovim delovanjem dovolj zadovoljni, da smo ga uporabili v aplikaciji. Algoritem je bilo najprej treba natrenirati, kar je vzelo precej časa. Za približno 800 slik je računalnik porabil približno 11 ur. Želeli smo uporabiti čim več slik, saj to omogoča bolj zanesljivo in natančno uporabo.
 
+`YOLOv5` smo natrenirali z pomočjo naslednje kode:
+```bash
+python train.py --img 640 --batch 16 --epochs 100 --data data.yaml --weights yolov5s.pt
+```
+- **train.py** je že v naprej pripravljena skripta katero smo dobili od [YOLOv5](https://github.com/ultralytics/yolov5) repositorja
+- **img** definira velikost slik, ki bodo bile testirane
+- **batch** definira velikost serij, ki bodo obdelane
+- **epochs** definira števolo epoch-ov
+- **data** definira kakšni so podatki in kje se nahaja podatkovna baza z slikami
+- **weights** začne z vnaprej pripravljenimi utežmi za boljšo začetno zmogljivost
+
 Na spodnjih dveh slikah so prikazani rezultati treniranja modela `YOLOv5`. Sliki prikazujeta različne metrike, kot so izguba okvirjev, izguba objektov, izguba klasifikacije, natančnost, priklic in povprečna natančnost (mAP).
 
 ![rezultati treniranja - Nevarnosti](images/resultsDanger.png)
