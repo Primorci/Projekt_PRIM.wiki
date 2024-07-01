@@ -32,6 +32,6 @@ Projekt je zasnovan tako, da koristi vsem udeležencem v prometu, vključno z, v
 Če želite začeti uporabljati sistem za zaznavanje nevarnosti na cesti in kakovosti, si oglejte naslednje razdelke:
 
 - [Specifikacije projekta](Specifikacije-projekta)
-- [Navodila za namestitev in prijavo](Navodila-za-namestitev-in-prijavo)
+- [Navodila za namestitev](Navodila-za-namestitev)
 - [Ključni primeri uporabe](Key-Use-Cases)
 - [Dokumentacija o implementiranih funkcijah](Dokumentacija-o-implementiranih-funkcijah)

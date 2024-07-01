@@ -8,14 +8,15 @@ Projekt smo začeli z izvedbo potrebnih snemanj, ki smo jih nato uporabili pri r
 
 Kakovost cestišča delimo v tri razrede: slabo (rdeče), srednje (oranžno) in dobro (zeleno). Pragove smo določili glede na število vrhov v 2D signalu Y-osi žiroskopa, pri čemer smo upoštevali večjo količino posnetkov.
 
-Pri preverjanju nevarnosti in vrste cestišča smo morali v vseh teh posnetkih označiti predmete, ki jih želimo, da jih program preverja. To smo sprva storili s programom LabelStudio, ki ga je kasneje nadomestil program Roboflow, saj smo ga lažje uporabili v algoritmu YOLO.
+Pri preverjanju nevarnosti in vrste cestišča smo morali v vseh teh posnetkih označiti predmete, ki jih želimo, da jih program preverja. To smo sprva storili s programom LabelStudio, ki ga je kasneje nadomestil program Roboflow, saj smo ga lažje uporabili v algoritmu `YOLO` .
 
-Nadaljevali smo z raziskovanjem algoritmov, ki bi bili najbolj primerni za prepoznavanje objektov na slikah. Zaključili smo, da uporabimo YOLO v5, in po uspešnem testiranju smo bili z njegovim delovanjem dovolj zadovoljni, da smo ga uporabili v aplikaciji. Algoritem je bilo najprej treba natrenirati, kar je vzelo precej časa. Za približno 800 slik je računalnik porabil približno 11 ur. Želeli smo uporabiti čim več slik, saj to omogoča bolj zanesljivo in natančno uporabo.
+Nadaljevali smo z raziskovanjem algoritmov, ki bi bili najbolj primerni za prepoznavanje objektov na slikah. Zaključili smo, da uporabimo `YOLOv5`, in po uspešnem testiranju smo bili z njegovim delovanjem dovolj zadovoljni, da smo ga uporabili v aplikaciji. Algoritem je bilo najprej treba natrenirati, kar je vzelo precej časa. Za približno 800 slik je računalnik porabil približno 11 ur. Želeli smo uporabiti čim več slik, saj to omogoča bolj zanesljivo in natančno uporabo.
 
-Na spodnjih dveh slikah so prikazani rezultati treniranja modela YOLO v5. Sliki prikazujeta različne metrike, kot so izguba okvirjev, izguba objektov, izguba klasifikacije, natančnost, priklic in povprečna natančnost (mAP).
+Na spodnjih dveh slikah so prikazani rezultati treniranja modela `YOLOv5`. Sliki prikazujeta različne metrike, kot so izguba okvirjev, izguba objektov, izguba klasifikacije, natančnost, priklic in povprečna natančnost (mAP).
 
 ![rezultati treniranja - Nevarnosti](images/resultsDanger.png)
 *Slika 1: Rezultati treniranja - Nevarnosti*
+
 ![rezultati treniranja - Tip](images/resultsType.png)
 *Slika 2: Rezultati treniranja - Tip*
 
@@ -41,12 +42,12 @@ Za določitev kakovosti smo izvedli več meritev in testiranj pravilnih pragov z
 
 *Slika 3: Primer nevarnosti na cestišču - Panela*
 
-Funkcionalnost zaznavanja nevarnosti v naši aplikaciji uporablja YOLO v5 algoritem za analizo video posnetkov in senzorskih podatkov v realnem času. Ta zmožnost omogoča prepoznavanje kritičnih razmer na cesti, in sicer plošč in smetnjakov. Z nenehnim spremljanjem okolice sistem povečuje varnost in zagotavlja uporabne vpoglede za različne skupine uporabnikov.
+Funkcionalnost zaznavanja nevarnosti v naši aplikaciji uporablja `YOLOv5` algoritem za analizo video posnetkov in senzorskih podatkov v realnem času. Ta zmožnost omogoča prepoznavanje kritičnih razmer na cesti, in sicer plošč in smetnjakov. Z nenehnim spremljanjem okolice sistem povečuje varnost in zagotavlja uporabne vpoglede za različne skupine uporabnikov.
 
 ### Uporabljena tehnologija in modeli
-Za zaznavanje nevarnosti uporabljamo YOLOv5 (You Only Look Once, različica 5), ​​vrhunski model globokega učenja, znan po svoji hitrosti in natančnosti pri nalogah zaznavanja predmetov. YOLOv5 je še posebej primeren za našo aplikacijo zaradi svoje zmožnosti učinkovitega zaznavanja več objektov znotraj enega okvira. Model je bil usposobljen na označenih naborih podatkov, kar zagotavlja zanesljivo delovanje v različnih scenarijih in okoljskih pogojih.
+Za zaznavanje nevarnosti uporabljamo `YOLOv5` (You Only Look Once, različica 5), ​​vrhunski model globokega učenja, znan po svoji hitrosti in natančnosti pri nalogah zaznavanja predmetov. `YOLOv5` je še posebej primeren za našo aplikacijo zaradi svoje zmožnosti učinkovitega zaznavanja več objektov znotraj enega okvira. Model je bil usposobljen na označenih naborih podatkov, kar zagotavlja zanesljivo delovanje v različnih scenarijih in okoljskih pogojih.
 
-Aplikacija prav tako pošilja podatke posredniku MQTT in Prometheusu, kar izboljša našo sposobnost učinkovite analize in spremljanja ključnih meritev med delovanjem. Podatki, poslani MQTT, vključujejo ključne kazalnike uspešnosti, kot so hitrost obdelave okvirja, število zaznavanja, povprečno zaupanje in zakasnitev zaznavanja.
+Aplikacija prav tako pošilja podatke posredniku `MQTT` in `Prometheusu`, kar izboljša našo sposobnost učinkovite analize in spremljanja ključnih meritev med delovanjem. Podatki, poslani `MQTT`, vključujejo ključne kazalnike uspešnosti, kot so hitrost obdelave okvirja, število zaznavanja, povprečno zaupanje in zakasnitev zaznavanja.
 
 - **Hitrost obdelave okvirja**: Ta metrika je ključnega pomena za ocenjevanje učinkovitosti obdelave okvirjev v aplikaciji. Pomaga nam spremljati, kako hitro se obdelajo okvirji, kar je bistveno za aplikacije v realnem času, kjer pravočasna obdelava neposredno vpliva na zmogljivost in odzivnost.
 
@@ -56,7 +57,7 @@ Aplikacija prav tako pošilja podatke posredniku MQTT in Prometheusu, kar izbolj
 
 - **zakasnitev zaznavanja**: Zakasnitev zaznavanja se nanaša na čas, ki je potreben, da aplikacija zazna in obdela dogodek od trenutka, ko se zgodi. Spremljanje zakasnitve zaznavanja je ključnega pomena za zagotavljanje pravočasnih odzivov in zmanjšanje zamud pri kritičnih aplikacijah.
 
-S pošiljanjem teh metrik MQTT in Prometheusu lahko izvajamo spremljanje v realnem času, ustvarjamo pronicljive analitike in takoj prepoznamo ozka grla ali anomalije v delovanju. Ta pristop, ki temelji na podatkih, nam omogoča optimizacijo delovanja aplikacije, izboljšanje splošne zanesljivosti in izboljšanje uporabniške izkušnje z zagotavljanjem pravočasnih in natančnih zaznav.
+S pošiljanjem teh metrik `MQTT` in `Prometheusu` lahko izvajamo spremljanje v realnem času, ustvarjamo pronicljive analitike in takoj prepoznamo ozka grla ali anomalije v delovanju. Ta pristop, ki temelji na podatkih, nam omogoča optimizacijo delovanja aplikacije, izboljšanje splošne zanesljivosti in izboljšanje uporabniške izkušnje z zagotavljanjem pravočasnih in natančnih zaznav.
 
 ## Identifikacija tipa cestišča:
 
@@ -66,12 +67,12 @@ S pošiljanjem teh metrik MQTT in Prometheusu lahko izvajamo spremljanje v realn
 
 *Slika 4: Primer tipa cestišča - Asfalt*
 
-Funkcionalnost identifikacije tipa cestišča v naši aplikaciji uporablja YOLO v5 algoritem za analizo video posnetkov in senzorskih podatkov v realnem času. Ta zmožnost omogoča prepoznavanje različnih tipov cestišča, in sicer asfalt ali makedam. Z nenehnim spremljanjem okolice sistem povečuje varnost in zagotavlja uporabne vpoglede za različne skupine uporabnikov.
+Funkcionalnost identifikacije tipa cestišča v naši aplikaciji uporablja `YOLOv5` algoritem za analizo video posnetkov in senzorskih podatkov v realnem času. Ta zmožnost omogoča prepoznavanje različnih tipov cestišča, in sicer asfalt ali makedam. Z nenehnim spremljanjem okolice sistem povečuje varnost in zagotavlja uporabne vpoglede za različne skupine uporabnikov.
 
 ### Uporabljena tehnologija in modeli
-Za zaznavanje nevarnosti uporabljamo YOLOv5 (You Only Look Once, različica 5), ​​vrhunski model globokega učenja, znan po svoji hitrosti in natančnosti pri nalogah zaznavanja predmetov. YOLOv5 je še posebej primeren za našo aplikacijo zaradi svoje zmožnosti učinkovitega zaznavanja več objektov znotraj enega okvira. Model je bil usposobljen na označenih naborih podatkov, kar zagotavlja zanesljivo delovanje v različnih scenarijih in okoljskih pogojih.
+Za zaznavanje nevarnosti uporabljamo `YOLOv5` (You Only Look Once, različica 5), ​​vrhunski model globokega učenja, znan po svoji hitrosti in natančnosti pri nalogah zaznavanja predmetov. `YOLOv5` je še posebej primeren za našo aplikacijo zaradi svoje zmožnosti učinkovitega zaznavanja več objektov znotraj enega okvira. Model je bil usposobljen na označenih naborih podatkov, kar zagotavlja zanesljivo delovanje v različnih scenarijih in okoljskih pogojih.
 
-Aplikacija prav tako pošilja podatke posredniku MQTT in Prometheusu, kar izboljša našo sposobnost učinkovite analize in spremljanja ključnih meritev med delovanjem. Podatki, poslani MQTT, vključujejo ključne kazalnike uspešnosti, kot so hitrost obdelave okvirja, število zaznavanja, povprečno zaupanje in zakasnitev zaznavanja.
+Aplikacija prav tako pošilja podatke posredniku `MQTT` in `Prometheusu`, kar izboljša našo sposobnost učinkovite analize in spremljanja ključnih meritev med delovanjem. Podatki, poslani `MQTT`, vključujejo ključne kazalnike uspešnosti, kot so hitrost obdelave okvirja, število zaznavanja, povprečno zaupanje in zakasnitev zaznavanja.
 
 - **Hitrost obdelave okvirja**: Ta metrika je ključnega pomena za ocenjevanje učinkovitosti obdelave okvirjev v aplikaciji. Pomaga nam spremljati, kako hitro se obdelajo okvirji, kar je bistveno za aplikacije v realnem času, kjer pravočasna obdelava neposredno vpliva na zmogljivost in odzivnost.
 
@@ -81,7 +82,7 @@ Aplikacija prav tako pošilja podatke posredniku MQTT in Prometheusu, kar izbolj
 
 - **zakasnitev zaznavanja**: Zakasnitev zaznavanja se nanaša na čas, ki je potreben, da aplikacija zazna in obdela dogodek od trenutka, ko se zgodi. Spremljanje zakasnitve zaznavanja je ključnega pomena za zagotavljanje pravočasnih odzivov in zmanjšanje zamud pri kritičnih aplikacijah.
 
-S pošiljanjem teh metrik MQTT in Prometheusu lahko izvajamo spremljanje v realnem času, ustvarjamo pronicljive analitike in takoj prepoznamo ozka grla ali anomalije v delovanju. Ta pristop, ki temelji na podatkih, nam omogoča optimizacijo delovanja aplikacije, izboljšanje splošne zanesljivosti in izboljšanje uporabniške izkušnje z zagotavljanjem pravočasnih in natančnih zaznav.
+S pošiljanjem teh metrik MQTT in `Prometheusu` lahko izvajamo spremljanje v realnem času, ustvarjamo pronicljive analitike in takoj prepoznamo ozka grla ali anomalije v delovanju. Ta pristop, ki temelji na podatkih, nam omogoča optimizacijo delovanja aplikacije, izboljšanje splošne zanesljivosti in izboljšanje uporabniške izkušnje z zagotavljanjem pravočasnih in natančnih zaznav.
 
 ## Ocena kakovosti:
 
@@ -95,7 +96,7 @@ S pošiljanjem teh metrik MQTT in Prometheusu lahko izvajamo spremljanje v realn
 ### Uporabljena tehnologija in modeli
 //TODO: Napisi tehnologijo prepoznavanja
 
-Aplikacija prav tako pošilja podatke posredniku MQTT in Prometheusu, kar izboljša našo sposobnost učinkovite analize in spremljanja ključnih meritev med delovanjem. Podatki, poslani MQTT, vključujejo ključne kazalnike uspešnosti, kot so čas obdelave, barva segmenta, podatki segmenta min, podatki segmenta max.
+Aplikacija prav tako pošilja podatke posredniku `MQTT` in `Prometheusu`, kar izboljša našo sposobnost učinkovite analize in spremljanja ključnih meritev med delovanjem. Podatki, poslani `MQTT`, vključujejo ključne kazalnike uspešnosti, kot so čas obdelave, barva segmenta, podatki segmenta min, podatki segmenta max.
 
 - **Čas obdelave**: Ta metrika je ključnega pomena za ocenjevanje učinkovitosti obdelave podatkov v aplikaciji. Meri, kako hitro se podatki obdelajo od trenutka, ko vstopijo v sistem, do končne obdelave. To je ključno za zagotavljanje odzivnosti sistema in optimizacijo časovnih zamikov pri procesiranju.
 
@@ -105,4 +106,4 @@ Aplikacija prav tako pošilja podatke posredniku MQTT in Prometheusu, kar izbolj
 
 - **Podatki segmenta max**: Merjenje maksimalnih podatkov v segmentu je ključno za spremljanje največjih zakasnitev pri zaznavi dogodkov. S tem se zagotavlja pravočasnost odziva aplikacije na dogodke in zmanjšuje možnost zamud pri kritičnih operacijah.
 
-S pošiljanjem teh metrik MQTT in Prometheusu lahko izvajamo spremljanje v realnem času, ustvarjamo pronicljive analitike in takoj prepoznamo ozka grla ali anomalije v delovanju. Ta pristop, ki temelji na podatkih, nam omogoča optimizacijo delovanja aplikacije, izboljšanje splošne zanesljivosti in izboljšanje uporabniške izkušnje z zagotavljanjem pravočasnih in natančnih zaznav.
+S pošiljanjem teh metrik `MQTT` in `Prometheusu` lahko izvajamo spremljanje v realnem času, ustvarjamo pronicljive analitike in takoj prepoznamo ozka grla ali anomalije v delovanju. Ta pristop, ki temelji na podatkih, nam omogoča optimizacijo delovanja aplikacije, izboljšanje splošne zanesljivosti in izboljšanje uporabniške izkušnje z zagotavljanjem pravočasnih in natančnih zaznav.
