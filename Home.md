@@ -1,4 +1,4 @@
-# Overview
+# Pregled
 
 Dobrodošli v projektu Sistem za zaznavanje nevarnosti in kakovosti na cesti! Namen tega projekta je izboljšati varnost v cestnem prometu z odkrivanjem nevarnosti na cesti, prepoznavanjem vrst cest in ocenjevanjem kakovosti cest z uporabo video in giroskopskih podatkov.
 
@@ -16,7 +16,7 @@ Glavni cilj tega projekta je povečati varnost v cestnem prometu za različne sk
 - **Razvrstitev po vrsti ceste:** Ugotavljanje, ali je cesta asfaltna ali makadamska, z uporabo tehnik obdelave slik.
 - **Ocena kakovosti cest:** Uporaba giroskopskih podatkov za oceno in kategorizacijo kakovosti cest.
 
-## Target User Groups
+## Ciljne skupine uporabnikov
 
 Projekt je zasnovan tako, da koristi vsem udeležencem v prometu, vključno z, vendar ne omejeno na:
 
