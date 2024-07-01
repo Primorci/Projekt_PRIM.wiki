@@ -1,5 +1,5 @@
 * [Home](Home)
-  * [Pregled](Home.md#Overview)
+  * [Pregled](Home#Overview)
 * [Installation and Setup](Installation.md)
   * [Prerequisites](Installation.md#prerequisites)
   * [Installation Steps](Installation.md#installation-steps)
