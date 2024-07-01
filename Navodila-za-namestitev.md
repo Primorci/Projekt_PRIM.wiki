@@ -1,27 +1,27 @@
-# Prerequisites
+# Predpogoji
 
-Before you begin the installation, ensure you have the following prerequisites:
+Preden začnete z namestitvijo, se prepričajte, da imate naslednje predpogoje:
 
-### Operating System
-- Windows 10 or later
-- macOS Catalina or later
-- Ubuntu 18.04 or later
+### Operacijski sistem
+- Windows 10 ali novejši
+- macOS Catalina ali novejši
+- Ubuntu 18.04 ali novejši
 
-### Software Requirements
+### Programske zahteve
 - Python 3.8+
-- Required Python libraries:
+- Zahtevane knjižnice Python:
     1. Windows:
 
-        To install the required libraries on Windows, you generally only need to use pip for Python packages.
+        Če želite namestiti zahtevane knjižnice v sistem Windows, morate na splošno uporabiti samo pip za pakete Python.
 
         ```bash
         pip install pillow torch opencv-python numpy matplotlib psutil paho-mqtt prometheus-client
         ```
     2. MacOS:
 
-        To install the required libraries on macOS, you generally only need to use pip for Python packages. However, you may also need to install some additional dependencies, especially for libraries like OpenCV.
+        Če želite namestiti zahtevane knjižnice v macOS, morate na splošno uporabiti samo pip za pakete Python. Vendar pa boste morda morali namestiti tudi nekaj dodatnih odvisnosti, zlasti za knjižnice, kot je OpenCV.
 
-        Install required system dependencies (for OpenCV):
+        Namestite zahtevane sistemske odvisnosti (za OpenCV):
 
         ```bash
         brew install cmake
@@ -30,17 +30,17 @@ Before you begin the installation, ensure you have the following prerequisites:
         brew install eigen tbb
         ```
 
-        Install the Python packages:
+        Namestite pakete Python:
 
         ```bash
         pip install pillow torch opencv-python numpy matplotlib psutil paho-mqtt prometheus-client
         ```
 
-    3. Ubunto:
+    3. Ubuntu:
 
-        To install the required libraries on Ubuntu, you might need to install some additional dependencies, especially for libraries like OpenCV and Tkinter.
+        Če želite namestiti zahtevane knjižnice v Ubuntu, boste morda morali namestiti nekaj dodatnih odvisnosti, zlasti za knjižnice, kot sta OpenCV in Tkinter.
 
-        Update package list and install system dependencies:
+        Posodobite seznam paketov in namestite sistemske odvisnosti:
 
         ```bash
         sudo apt-get update
@@ -53,41 +53,41 @@ Before you begin the installation, ensure you have the following prerequisites:
         sudo apt-get install -y cmake
         ```
 
-        Install the Python packages:
+        Namestite pakete Python:
 
         ```bash
         pip3 install pillow torch opencv-python numpy matplotlib psutil paho-mqtt prometheus-client
         ```
 
-### Hardware Requirements
-- Minimum 4GB RAM (8GB recommended)
-- GPU (optional but recommended for faster processing)
+### Zahteve za strojno opremo
+- Najmanj 4 GB RAM (priporočeno 8 GB)
+- GPE (neobvezno, vendar priporočljivo za hitrejšo obdelavo)
 
-### Network Requirements
-- Stable internet connection
+### Omrežne zahteve
+- Stabilna internetna povezava
 
-# Installation Steps
-Follow these steps to install the application:
+# Koraki namestitve
+Za namestitev aplikacije sledite tem korakom:
 
-### 1. Download the Project
+### 1. Prenesite projekt
 
-Clone the repository from GitHub:
+Klonirajte repozitorij iz GitHub:
 
 ```bash
 git clone https://github.com/Primorci/Projekt_PRIM.git
 cd Projekt_PRIM
 ```
 
-### 2. Install Dependencies
+### 2. Namestitev odvisnosti
 
-Install the required Python libraries.
+Namestite zahtevane knjižnice Python.
 
-### 3. YOLO5 Algorithm
-Follow the installation steps and install [YOLOv5](https://github.com/ultralytics/yolov5).
+### 3. Algoritem YOLO5
+Sledite korakom za namestitev in namestite [YOLOv5](https://github.com/ultralytics/yolov5).
 
-### 4. Running the Application
+### 4. Zagon aplikacije
 
-To start the application, run the following command:
+Za zagon aplikacije zaženite naslednji ukaz:
 ```bash
 python main.py
 ```
