@@ -8,13 +8,12 @@ Preden začnete z namestitvijo, se prepričajte, da imate naslednje predpogoje:
 ### Programske zahteve
 - Python 3.8+
 - Zahtevane knjižnice Python:
-    1. Windows:
 
-        Če želite namestiti zahtevane knjižnice v sistem Windows, morate na splošno uporabiti samo pip za pakete Python.
+   Če želite namestiti zahtevane knjižnice v sistem Windows, morate na splošno uporabiti samo pip za pakete Python.
 
-        ```bash
-        pip install pillow torch opencv-python numpy matplotlib psutil paho-mqtt prometheus-client
-        ```
+   ```bash
+   pip install pillow torch opencv-python numpy matplotlib psutil paho-mqtt prometheus-client
+   ```
 ### Zahteve za strojno opremo
 - Najmanj 4 GB RAM (priporočeno 8 GB)
 - GPE (neobvezno, vendar priporočljivo za hitrejšo obdelavo)
