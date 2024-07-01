@@ -10,4 +10,4 @@
   * [Koraki namestitve](Navodila-za-namestitev#Koraki-namestitve)
 * [Ključni primeri uporabe](Ključni-primeri-uporabe)
 * [Dokumentacija izvedenih lastosti](Dokumentacija-izvedenih-lastosti)
-  [SIS: Predobdelava in augmentiranje podatkov](SIS:-Predobdelava-in-augmentiranje-podatkov)
+  * [SIS: Predobdelava in augmentiranje podatkov](SIS:-Predobdelava-in-augmentiranje-podatkov)
