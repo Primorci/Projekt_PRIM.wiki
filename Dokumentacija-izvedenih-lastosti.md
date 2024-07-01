@@ -22,8 +22,8 @@ Pri predmetu **Umetna inteligenca** smo morali implementirati detekcijo in prepo
 Za detekcijo objektov na cestišču in prepoznavanje tipa cestišča smo uporabili algoritem `YOLOv5`, ki smo si ga nalozili s pomocjo njihovega [repositorja](https://github.com/ultralytics/yolov5). Ker smo se s tem algoritmom šele spoznavali, smo razvili "demo" različico aplikacije, ki je že vključevala predhodno treniran `YOLOv5` algoritem. Preko te aplikacije smo obdelali video posnetke, ki smo jih pridobili pri predmetu Signali in slike, algoritem pa je označil objekte, ki jih je že poznal.
 
 <div style="display: flex; justify-content: space-between;">
-  <img src="images/demoYolo1.jpg" alt="Demo Applikacija - YOLO 1" style="width: 40%;"/>
-  <img src="images/demoYolo2.jpg" alt="Demo Applikacija - YOLO 2" style="width: 40%;"/>
+  <img src="images/demoYolo1.jpg" alt="Demo Applikacija - YOLO 1" style="width: 45%;"/>
+  <img src="images/demoYolo2.jpg" alt="Demo Applikacija - YOLO 2" style="width: 45%;"/>
 </div>
 
 *Slika 1: Demo Applikacija - YOLO*
