@@ -34,4 +34,4 @@ Projekt je zasnovan tako, da koristi vsem udeležencem v prometu, vključno z, v
 - [Specifikacije projekta](Specifikacije-projekta)
 - [Navodila za namestitev](Navodila-za-namestitev)
 - [Ključni primeri uporabe](Key-Use-Cases)
-- [Dokumentacija o implementiranih funkcijah](Dokumentacija-o-implementiranih-funkcijah)
+- [Dokumentacija izvedenih lastosti](Dokumentacija-izvedenih-lastosti)

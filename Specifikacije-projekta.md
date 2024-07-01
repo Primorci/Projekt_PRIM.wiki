@@ -26,9 +26,11 @@ python train.py --img 640 --batch 16 --epochs 100 --data data.yaml --weights yol
 Na spodnjih dveh slikah so prikazani rezultati treniranja modela `YOLOv5`. Sliki prikazujeta različne metrike, kot so izguba okvirjev, izguba objektov, izguba klasifikacije, natančnost, priklic in povprečna natančnost (mAP).
 
 ![rezultati treniranja - Nevarnosti](images/resultsDanger.png)
+
 *Slika 1: Rezultati treniranja - Nevarnosti*
 
 ![rezultati treniranja - Tip](images/resultsType.png)
+
 *Slika 2: Rezultati treniranja - Tip*
 
 ## Opis Grafov
