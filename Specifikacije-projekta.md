@@ -38,6 +38,7 @@ Za določitev kakovosti smo izvedli več meritev in testiranj pravilnih pragov z
 ### Funkcionalnost
 
 ![Primer nevarnosti na cestišču - Panela](images/exampleDangerPanel.png)
+
 *Slika 3: Primer nevarnosti na cestišču - Panela*
 
 Funkcionalnost zaznavanja nevarnosti v naši aplikaciji uporablja YOLO v5 algoritem za analizo video posnetkov in senzorskih podatkov v realnem času. Ta zmožnost omogoča prepoznavanje kritičnih razmer na cesti, in sicer plošč in smetnjakov. Z nenehnim spremljanjem okolice sistem povečuje varnost in zagotavlja uporabne vpoglede za različne skupine uporabnikov.
@@ -62,6 +63,7 @@ S pošiljanjem teh metrik MQTT in Prometheusu lahko izvajamo spremljanje v realn
 ### Funkcionalnost
 
 ![Primer tipa cestišča - Asfalt](images/exampleTypeAsphalt.png)
+
 *Slika 4: Primer tipa cestišča - Asfalt*
 
 Funkcionalnost identifikacije tipa cestišča v naši aplikaciji uporablja YOLO v5 algoritem za analizo video posnetkov in senzorskih podatkov v realnem času. Ta zmožnost omogoča prepoznavanje različnih tipov cestišča, in sicer asfalt ali makedam. Z nenehnim spremljanjem okolice sistem povečuje varnost in zagotavlja uporabne vpoglede za različne skupine uporabnikov.
