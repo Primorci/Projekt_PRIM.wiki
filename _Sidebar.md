@@ -1,4 +1,4 @@
-* [Home](Home.md)
+* [Home](Home)
 * [Overview](Overview.md)
 * [Installation and Setup](Installation.md)
   * [Prerequisites](Installation.md#prerequisites)
