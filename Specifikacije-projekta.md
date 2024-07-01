@@ -91,7 +91,7 @@ S pošiljanjem teh metrik MQTT in `Prometheusu` lahko izvajamo spremljanje v rea
 ![Primer kvalitete cestišča](images/exampleQuality.png)
 *Slika 5: Primer kvalitete cestišča*
 
-//TODO: Napisi funkcionalnost
+Aplikacija v realnem času obravna podatke pridobljene iz žiroskopa in to hrani v .csv datoteko z 20Hz na sekundo. Iz .csv datoteke bere gibanje Y-osi katero sproti izrisuje na graf in barva signal glede na določen prag. Ima 3 razrede dobro (zeleno), vredu (rumeno) in slabo (rdeče). Za lažje predstavljanje kje je prag lahko uporabimo debug gumb, kateri bo nato izrisal pragove z (-------) črtami. 
 
 ### Uporabljena tehnologija in modeli
 //TODO: Napisi tehnologijo prepoznavanja
