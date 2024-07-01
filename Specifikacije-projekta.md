@@ -93,9 +93,6 @@ S pošiljanjem teh metrik MQTT in `Prometheusu` lahko izvajamo spremljanje v rea
 
 Aplikacija v realnem času obravna podatke pridobljene iz žiroskopa in to hrani v .csv datoteko z 20Hz na sekundo. Iz .csv datoteke bere gibanje Y-osi katero sproti izrisuje na graf in barva signal glede na določen prag. Ima 3 razrede dobro (zeleno), vredu (rumeno) in slabo (rdeče). Za lažje predstavljanje kje je prag lahko uporabimo debug gumb, kateri bo nato izrisal pragove z (-------) črtami. 
 
-### Uporabljena tehnologija in modeli
-//TODO: Napisi tehnologijo prepoznavanja
-
 Aplikacija prav tako pošilja podatke posredniku `MQTT` in `Prometheusu`, kar izboljša našo sposobnost učinkovite analize in spremljanja ključnih meritev med delovanjem. Podatki, poslani `MQTT`, vključujejo ključne kazalnike uspešnosti, kot so čas obdelave, barva segmenta, podatki segmenta min, podatki segmenta max.
 
 - **Čas obdelave**: Ta metrika je ključnega pomena za ocenjevanje učinkovitosti obdelave podatkov v aplikaciji. Meri, kako hitro se podatki obdelajo od trenutka, ko vstopijo v sistem, do končne obdelave. To je ključno za zagotavljanje odzivnosti sistema in optimizacijo časovnih zamikov pri procesiranju.
